@@ -77,7 +77,16 @@ export const createFromElement = (el, options) => {
 
   // The News Web EmphasisedText component returns contents as either
   // paragraph(s), or a combo of blockquote+span depending on the text.
-  const parEls = $$('p,blockquote,span', clone);
+  // The blockquote+span indicates an attribution (e.g. "she said.") which should be rendered inline, so we move it
+  // inside the blockquote element.
+  const attrib = $('blockquote+span', clone);
+  if (attrib) {
+    const bq = $('blockquote', clone);
+    if (bq) {
+      bq.append(attrib);
+    }
+  }
+  const parEls = $$('p,blockquote', clone);
 
   // Remove unwanted PL classes and attributes not removed by reset/index.js
   parEls.forEach(stripPLAttributes);
