@@ -54,6 +54,12 @@ export const ARTICLES = [
     ]
   },
   {
+    cmid: '107399216',
+    targets: [
+      { selector: '.ImageEmbed + .Quote.is-pullquote', tags: ['Quote'] } // Quote PL attribution span (that should be rendered inline)
+    ]
+  },
+  {
     cmid: '105866280', // The ocean’s ‘wall of death’
     targets: [{ selector: '.Gallery', tags: ['Gallery'] }]
   },
