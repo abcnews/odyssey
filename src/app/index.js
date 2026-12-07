@@ -359,8 +359,8 @@ export default terminusDocument => {
     // Always remove the white background (set by PL's className)
     el.style.setProperty('background-color', 'transparent');
 
-    // Set a ?dark=true/false and a color-scheme on the element
-    applyEmbedScheme(el);
+    // Set a ?dark=true/false and a color-scheme on the element.
+    applyEmbedScheme(el, { force: true });
   });
   conditionalDebug(
     datawrapperIframes.length > 0,
