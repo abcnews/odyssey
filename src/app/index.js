@@ -37,7 +37,7 @@ import {
   transformMarker as transformMarkerIntoVideoEmbed
 } from './components/VideoEmbed';
 import { transformMarker as transformMarkerIntoWhatNext } from './components/WhatNext';
-import { MOCK_ELEMENT, RICHTEXT_BLOCK_TAGNAMES, SELECTORS, SURVEY_URL } from './constants';
+import { RICHTEXT_BLOCK_TAGNAMES, SELECTORS, SURVEY_URL } from './constants';
 import './keyframes.scss';
 import { initMeta } from './meta';
 import { reset } from './reset';
@@ -45,6 +45,7 @@ import { start } from './scheduler';
 import { mockDecoyActivationsUnderEl } from './utils/decoys';
 import { parse } from '@abcnews/alternating-case-to-object';
 import { $, $$, append, before, detach, detachAll, isElement, prepend, substitute } from './utils/dom';
+import { applyEmbedScheme } from './utils/embeds';
 import { conditionalDebug, debug } from './utils/logging';
 import { getMarkers, getSections } from './utils/mounts';
 
@@ -316,6 +317,10 @@ export default terminusDocument => {
   const embeddedExternalLinkIframes = $$(`[data-component="Iframe"] iframe[src*="abcnewsembedheight"]`, mainEl);
   embeddedExternalLinkIframes.forEach(el => {
     if (!(el instanceof HTMLIFrameElement)) return;
+
+    // Set a ?dark=true/false and a color-scheme on the element
+    applyEmbedScheme(el);
+
     window.addEventListener(
       'message',
       event => {
@@ -341,7 +346,7 @@ export default terminusDocument => {
   });
   conditionalDebug(
     embeddedExternalLinkIframes.length > 0,
-    `Took-up dynamic height management of ${embeddedExternalLinkIframes.length} embedded external links`
+    `Took-up dynamic height management and colour scheme of ${embeddedExternalLinkIframes.length} embedded external links`
   );
 
   // Set correct mode for Datawrapper embeds, based on current background
@@ -350,22 +355,12 @@ export default terminusDocument => {
     if (!(el instanceof HTMLIFrameElement)) {
       return;
     }
-    const shouldBeDark =
-      (el.closest('[class*="u-richtext"]') || MOCK_ELEMENT).className.indexOf('u-richtext-invert') > -1;
-    const desiredParam = `dark=${shouldBeDark}`;
-    const paramPattern = /dark=\w+/;
-    const desiredSrc = paramPattern.test(el.src)
-      ? el.src.replace(paramPattern, desiredParam)
-      : `${el.src}&${desiredParam}`;
 
     // Always remove the white background (set by PL's className)
     el.style.setProperty('background-color', 'transparent');
-    el.style.setProperty('color-scheme', shouldBeDark ? 'dark' : 'light');
 
-    // Change the URL, if needed
-    if (el.src !== desiredSrc) {
-      el.src = desiredSrc;
-    }
+    // Set a ?dark=true/false and a color-scheme on the element.
+    applyEmbedScheme(el, { force: true });
   });
   conditionalDebug(
     datawrapperIframes.length > 0,
