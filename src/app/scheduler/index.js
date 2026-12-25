@@ -158,7 +158,7 @@ const classObserver = new MutationObserver(mutations => {
 
 /**
  * Start the scheduler. It listens for scroll, resize and orientationchange events
- * and notifies subsribers
+ * and notifies subscribers
  */
 export const start = () => {
   if (hasStarted) {
