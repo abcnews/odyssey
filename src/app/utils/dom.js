@@ -71,7 +71,7 @@ export const isVideoElement = el => el instanceof HTMLVideoElement;
 
 /**
  *
- * @param {any} el A possible video element
+ * @param {any} el A possible progress element
  * @returns {el is HTMLProgressElement}
  */
 export const isProgressElement = el => el instanceof HTMLProgressElement;
@@ -110,7 +110,7 @@ export const $$ = (selector, roots) => {
   }, init);
 };
 /**
- * Detatch a node from the DOM
+ * Detach a node from the DOM
  * @param {Node} [node]
  * @returns Node
  */
@@ -123,7 +123,7 @@ export const detach = node => {
 };
 
 /**
- * Detatch an array of nodes from the DOM
+ * Detach an array of nodes from the DOM
  * @param {Node[]} nodes
  * @returns {(Node|undefined)[]}
  */
